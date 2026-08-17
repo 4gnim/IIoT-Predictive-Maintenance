@@ -1,0 +1,227 @@
+[
+    {
+        "id": "87b78ff516c813c9",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "024f38665aaab004",
+        "type": "mqtt in",
+        "z": "87b78ff516c813c9",
+        "name": "",
+        "topic": "gotion/plant/machine1/telemetry",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "2b1f3afe59f9e269",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 200,
+        "wires": [
+            [
+                "9342b4b69e387faf",
+                "6c50fe1179afe23f"
+            ]
+        ]
+    },
+    {
+        "id": "9342b4b69e387faf",
+        "type": "http request",
+        "z": "87b78ff516c813c9",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/predict",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 550,
+        "y": 200,
+        "wires": [
+            [
+                "86c9e164584f0f76",
+                "936eb630fdfab4e2"
+            ]
+        ]
+    },
+    {
+        "id": "86c9e164584f0f76",
+        "type": "debug",
+        "z": "87b78ff516c813c9",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "936eb630fdfab4e2",
+        "type": "function",
+        "z": "87b78ff516c813c9",
+        "name": "function 1",
+        "func": "if (msg.payload.failure_prediction === 0) {\n    msg.payload = \"✅ MESIN NORMAL\";\n} else {\n    msg.payload = \"⚠️ PERINGATAN: ANOMALI TERDETEKSI!\";\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 340,
+        "wires": [
+            [
+                "a7b0580f139838b3"
+            ]
+        ]
+    },
+    {
+        "id": "a7b0580f139838b3",
+        "type": "ui_text",
+        "z": "87b78ff516c813c9",
+        "group": "ac736c90df4cf31c",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "text",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 910,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "6c50fe1179afe23f",
+        "type": "change",
+        "z": "87b78ff516c813c9",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.metric2",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 280,
+        "y": 280,
+        "wires": [
+            [
+                "2810a0ae6857715e"
+            ]
+        ]
+    },
+    {
+        "id": "2810a0ae6857715e",
+        "type": "ui_gauge",
+        "z": "87b78ff516c813c9",
+        "name": "",
+        "group": "ac736c90df4cf31c",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Suhu Mesin",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 530,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "2b1f3afe59f9e269",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ac736c90df4cf31c",
+        "type": "ui_group",
+        "name": "Status Mesin",
+        "tab": "ab71035d7602d50a",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ab71035d7602d50a",
+        "type": "ui_tab",
+        "name": "Monitoring Pabrik",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "5e3d1890d574b6e3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
